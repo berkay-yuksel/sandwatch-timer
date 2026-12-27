@@ -474,7 +474,8 @@ function paint(){ // sizes, glass and wood: redrawn only on resize, theme or nec
   else if(live&&!over) top=low=Math.max(...edge,6)+4; // even on both ends, so it does not jump when turned
   shift=(low-top)/2;
   // Full screen: the hourglass fills the screen from edge to edge, with the glass itself clear of the notch
-  const css=Math.max(.35,wide?Math.min(dw/(2*R+28),dh/(2*H+46)):Math.min((dw-20)/BW,(dh-top-low)/BH,3.6));
+  // A little air around the glass; the small preview above an open panel keeps its size
+  const css=Math.max(.35,(over?1:.88)*(wide?Math.min(dw/(2*R+28),dh/(2*H+46)):Math.min((dw-20)/BW,(dh-top-low)/BH,3.6)));
   scale=css*dpr;
   stage.style.width=BW*css+'px';stage.style.height=BH*css+'px';
   for(const n of['back','sand','front','lightA','lightB','deco']){if(n[0]==='l'||n==='deco'){$(n).hidden=!noel;if(!noel){$(n).width=$(n).height=1;continue}}$(n).width=Math.round(BW*scale);$(n).height=Math.round(BH*scale)}
