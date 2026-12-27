@@ -117,8 +117,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--on);outline-off
       <div id="mins" class="seg" role="group" aria-label="Süre"></div>
       <div>
         <button class="switch" id="sensor" role="switch" aria-checked="false">Telefonu çevirince kum dönsün<i></i></button>
-        <button class="switch" id="showLeft" role="switch" aria-checked="true">Kalan süreyi göster<i></i></button>
-        <button class="switch" id="sound" role="switch" aria-checked="true">Bitince ses çal<i></i></button>
+        <button class="switch" id="showLeft" role="switch" aria-checked="false">Kalan süreyi göster<i></i></button>
+        <button class="switch" id="auto" role="switch" aria-checked="false">Bitince otomatik çevir<i></i></button>
+        <button class="switch" id="sound" role="switch" aria-checked="false">Bitince ses çal<i></i></button>
         <div class="langrow"><span id="langName">Dil</span><div class="seg" role="group" aria-labelledby="langName"><button id="lang-en" lang="en">English</button><button id="lang-tr" lang="tr">Türkçe</button></div></div>
       </div>
     </div>
@@ -128,7 +129,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--on);outline-off
     </div>
   </div>
   <div id="bar">
-    <p id="left"></p>
+    <p id="left" hidden></p>
     <div id="tools">
       <button class="icon" id="reset" aria-label="Baştan başlat" title="Baştan başlat"><svg class="i" viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13"/></svg></button>
       <button class="icon" id="flip" aria-label="Çevir" title="Çevir"><svg class="i" viewBox="0 0 24 24"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button>
@@ -386,7 +387,7 @@ function mini([m,f,q,b]){
   return `<svg viewBox="-41 -41 82 82" preserveAspectRatio="xMidYMid meet">${SPECIALS[b]||b==='aura'?`<defs><linearGradient id="g-${b}" x2="0" y2="1"><stop offset=".15" stop-color="${G[1]}"/><stop offset=".9" stop-color="${G[2]}"/></linearGradient></defs>`:""}<rect x="-80" y="-60" width="160" height="120" fill="${SPECIALS[b]||b==='aura'?`url(#g-${b})`:G[1]}"/>${b==='noel'?'<path d="M-80 22Q-30 12 0 20T80 16V60H-80Z" fill="#e4f1f7"/><g fill="#fff"><circle cx="-27" cy="-22" r="1.200"/><circle cx="26" cy="-28" r="1"/><circle cx="-23" cy="2" r="1.300"/><circle cx="28" cy="-6" r="1.400"/></g>':''}${posts}<path d="M-11-26H11V-18C11-8 1-6 1 0S11 8 11 18V26H-11V18C-11 8-1 6-1 0S-11-8-11-18Z" fill="${G[2]}" stroke="${G[3]}"/><path d="M-9.500-14H9.500C7-7 1-5 .5 0V18Q6 20 10 25H-10Q-6 20-.5 18V0C-1-5-7-7-9.500-14Z" fill="${Q}"/><rect x="${-w}" y="${-26-cap}" width="${2*w}" height="${cap}" rx="1.500" fill="${F}"/><rect x="${-w}" y="26" width="${2*w}" height="${cap}" rx="1.500" fill="${F}"/>${icon}</svg>`;
 }
 // Turkish is the source text; English is looked up from it
-const EN={'Telefonu çevirince kum da aksın mı?':'Make the sand flow when you flip your phone?','Bunun için hareket sensörüne izin vermen gerekiyor. Sonradan ayarlardan açıp kapatabilirsin.':'This needs access to the motion sensor. You can turn it on or off later in settings.','Sensörsüz devam':'Not now','Sensörü aç':'Use sensor','Ayarlar':'Settings','Telefonu çevirince kum dönsün':'Flip phone to flip sand','Kalan süreyi göster':'Show time left','Bitince ses çal':'Sound when time is up','Dil':'Language','Süre':'Duration','Kapat':'Close','Görünüm':'Appearance','Görünüm bölümü':'Appearance section','Baştan başlat':'Restart','Çevir':'Flip','Tam ekran':'Full screen','Tam ekrandan çık':'Exit full screen','Kum saati simülasyonu':'Hourglass simulation',
+const EN={'Telefonu çevirince kum da aksın mı?':'Make the sand flow when you flip your phone?','Bunun için hareket sensörüne izin vermen gerekiyor. Sonradan ayarlardan açıp kapatabilirsin.':'This needs access to the motion sensor. You can turn it on or off later in settings.','Sensörsüz devam':'Not now','Sensörü aç':'Use sensor','Ayarlar':'Settings','Telefonu çevirince kum dönsün':'Flip phone to flip sand','Kalan süreyi göster':'Show time left','Bitince otomatik çevir':'Auto-flip when time is up','Bitince ses çal':'Sound when time is up','Dil':'Language','Süre':'Duration','Kapat':'Close','Görünüm':'Appearance','Görünüm bölümü':'Appearance section','Baştan başlat':'Restart','Çevir':'Flip','Tam ekran':'Full screen','Tam ekrandan çık':'Exit full screen','Kum saati simülasyonu':'Hourglass simulation',
   'Süre doldu':'Time is up','dk':'min','Özel dk':'Custom','Özel süre, dakika (1-60)':'Custom time in minutes (1-60)','Hazır. Telefonu ters çevir.':'Ready. Turn your phone upside down.','Hareket izni verilmedi. Sürükleyerek çevirebilirsin.':'Motion access was denied. You can still drag the glass to turn it.','Burada sensöre ulaşılamıyor. Sayfayı telefonda Safari veya Chrome’da aç. Sürükleyerek de çevirebilirsin.':'The sensor is not available here. Open the page in Safari or Chrome on a phone. You can also drag the glass to turn it.',
   'Hazır':'Presets','Çerçeve':'Frame','Kum':'Sand','Arka plan':'Background','Özel tasarımlar':'Special designs','Sade':'Simple','Özel':'Custom','Özel renk':'Custom color',
   'Tornalı':'Turned','Modern':'Modern','Sütunlu':'Column','Yalın':'Minimal','Bordo':'Burgundy','Mercan':'Coral','Ceviz':'Walnut','Meşe':'Oak','Antrasit':'Graphite','Beyaz':'White','Pirinç':'Brass','Gümüş':'Silver','Gül':'Rose','Zümrüt':'Emerald','Kırmızı':'Red','Doğal':'Natural','Altın':'Gold','Krem':'Cream','Pembe':'Pink','Mavi':'Blue','Turkuaz':'Turquoise','Mor':'Purple','Siyah':'Black','Turuncu':'Orange','Şarap':'Wine','Lacivert':'Navy','Deniz':'Sea','Orman':'Forest','Aura':'Aura','Lila':'Lilac','Klasik':'Classic','Gece':'Night','Noel':'Christmas','Cehennem':'Inferno','Çöl':'Desert','Ejderha':'Dragon','Vampir':'Vampire'};
@@ -1175,14 +1176,24 @@ function ring(){
     [[392,.3],[440,.5],[587.3,.7],[659.3,.9],[784,1.1],[1174.7,2]].forEach(([f,at])=>note(f,at,1.6));
   }else for(let r=0;r<2;r++)[523.3,659.3,784,1046.5].forEach((f,i)=>note(f,r*1.7+i*.2,2));
 }
-let sound=store.get('sound',true), peak=0;
-function setSound(on){sound=on;store.set('sound',on);$('sound').setAttribute('aria-checked',on)}
-$('sound').onclick=()=>{setSound(!sound);if(sound){unlock();setTimeout(ring,120)}};
+let sound=store.get('chime',false), peak=0;
+function setSound(on){sound=on;$('sound').setAttribute('aria-checked',on)}
+$('sound').onclick=()=>{setSound(!sound);store.set('chime',sound);if(sound){unlock();setTimeout(ring,120)}};
 setSound(sound);
 addEventListener('pointerup',unlock);addEventListener('keydown',unlock);
+let auto=store.get('auto',false), autoTimer=0;
+$('auto').setAttribute('aria-checked',auto);
+function turnSoon(){ // let the last grains settle, then turn the glass, unless someone was quicker
+  clearTimeout(autoTimer);
+  autoTimer=setTimeout(()=>{if(auto&&!paused&&grab===null&&sim.upper<=COUNT*.003&&Math.abs(sim.gy)>.35)$('flip').click()},1200);
+}
+$('auto').onclick=()=>{
+  auto=!auto;store.set('auto',auto);$('auto').setAttribute('aria-checked',auto);
+  if(auto){awake();turnSoon()}
+};
 function finished(s){ // once per run, and not for a few stray grains
   if(s>0){peak=Math.max(peak,s);return}
-  if(peak>=3){if(sound)ring();wake()}
+  if(peak>=3){if(sound)ring();if(auto)turnSoon();else wake()}
   peak=0;
 }
 
@@ -1252,9 +1263,9 @@ function sensorOff(){
 $('sensor').onclick=()=>live?sensorOff():sensorOn();
 $('yesSensor').onclick=async()=>{$('yesSensor').disabled=true;if(await sensorOn())say('Hazır. Telefonu ters çevir.');$('yesSensor').disabled=false;open(null);sim.reset()};
 $('noSensor').onclick=()=>{store.set('sensor',false);open(null);sim.reset()};
-function showLeft(on){$('left').hidden=!on;$('showLeft').setAttribute('aria-checked',on);store.set('left',on)}
-$('showLeft').onclick=()=>showLeft($('left').hidden);
-showLeft(store.get('left',true));
+function showLeft(on){$('left').hidden=!on;$('showLeft').setAttribute('aria-checked',on)}
+$('showLeft').onclick=()=>{showLeft($('left').hidden);store.set('time',!$('left').hidden)};
+showLeft(store.get('time',false));
 const permsReady=window.claude?.use?Promise.race([claude.use('permissions').catch(()=>null),new Promise(r=>setTimeout(r,5000,null))]):Promise.resolve(null);
 
 const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -1282,7 +1293,7 @@ const ang=e=>Math.atan2(e.clientY-vh/2,e.clientX-vw/2);
 cv.onpointerdown=e=>{document.activeElement?.blur?.();if(!$('sheet').hidden&&!paused)open(null);if(live||paused)return;cv.setPointerCapture(e.pointerId);grab=ang(e);goal=turn};
 cv.onpointermove=e=>{if(grab===null)return;const a=ang(e);let d=a-grab;d-=2*Math.PI*Math.round(d/(2*Math.PI));goal+=d;turn=goal;grab=a};
 cv.onpointerup=cv.onpointercancel=()=>{if(grab===null)return;grab=null;const k=Math.round(goal/Math.PI)*Math.PI;if(Math.abs(goal-k)<.35)goal=k};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(live||big))awake()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(live||big||auto))awake()});
 
 const settle=()=>{refit();[60,200,500,1000].forEach(t=>setTimeout(refit,t))};
 for(const n of['resize','orientationchange','pageshow','load'])addEventListener(n,settle);
