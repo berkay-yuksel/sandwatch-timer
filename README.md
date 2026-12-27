@@ -2,7 +2,7 @@
 
 A physics-based hourglass timer for your phone. Flip the phone and the sand really runs back.
 
-![Five special designs: Christmas, Inferno, Desert, Dream and Vampire](screenshots/special-designs.webp)
+![Five special designs: Christmas, Inferno, Desert, Dream and Vampire](./special-designs.webp)
 
 ## Features
 
@@ -17,7 +17,7 @@ A physics-based hourglass timer for your phone. Flip the phone and the sand real
 
 ## Screenshots
 
-![Two simple looks, the skins panel and the settings](screenshots/app.webp)
+![Two simple looks, the skins panel and the settings](./app.webp)
 
 ## Install on your phone
 
