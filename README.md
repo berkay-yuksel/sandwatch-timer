@@ -16,12 +16,6 @@ A physics-based hourglass timer for your phone. Flip the phone and the sand real
 
 The interface is in Turkish.
 
-## Deploy to GitHub Pages
-
-1. Create a new **public** repository, for example `sandwatch-timer`.
-2. Upload the **contents** of this folder. `index.html` must be at the top level.
-3. Go to **Settings > Pages**. Set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**, then save.
-4. After a few minutes the app is live at `https://YOUR-USERNAME.github.io/sandwatch-timer/`
 
 ## Install on your phone
 
