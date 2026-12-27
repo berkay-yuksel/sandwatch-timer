@@ -24,6 +24,12 @@ body{position:relative}
 *{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 #safe{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 body{background:var(--bg);color:var(--ink);font:500 16px/1.4 Gabarito,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#app{position:absolute;left:0;top:0;width:var(--dw,100%);height:var(--dh,100%)}
+html.turned #app{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--back,-90deg))}
+@media (orientation:landscape) and (min-aspect-ratio:13/10){
+html.phone,html.phone body{height:100%}
+html.phone #app{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--back,-90deg))}
+}
 #pad{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(circle at 38% 34%,var(--halo),transparent 62%)}
 #pad:active{cursor:grabbing}
 #c{position:absolute;left:50%;top:50%}
@@ -34,9 +40,9 @@ body{--chip:color-mix(in srgb,var(--ink) 13%,transparent)}
 #deco{transition:opacity .35s}
 @keyframes twinkle{0%,40%{opacity:1}55%,90%{opacity:.18}}
 #lightA,#skyA{animation:twinkle 2.2s infinite}#lightB,#skyB{animation:twinkle 2.2s -1.1s infinite}
-#sleigh{position:absolute;top:11%;left:0;width:min(46vw,250px);height:auto;animation:fly 24s linear infinite}
-@keyframes fly{0%{transform:translate(-110%,60px) rotate(-7deg)}45%{transform:translate(52vw,0) rotate(0)}70%,100%{transform:translate(115vw,-34px) rotate(-5deg)}}
-@media(prefers-reduced-motion:reduce){#lightA,#lightB,#skyA,#skyB{animation:none}#sleigh{animation:none;transform:translateX(30vw)}}
+#sleigh{position:absolute;top:11%;left:0;width:min(calc(var(--dw)*.46),250px);height:auto;animation:fly 24s linear infinite}
+@keyframes fly{0%{transform:translate(-110%,60px) rotate(-7deg)}45%{transform:translate(calc(var(--dw)*.52),0) rotate(0)}70%,100%{transform:translate(calc(var(--dw)*1.15),-34px) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){#lightA,#lightB,#skyA,#skyB{animation:none}#sleigh{animation:none;transform:translateX(calc(var(--dw)*.3))}}
 #ui{position:absolute;padding:0 12px 12px;display:grid;align-content:end;justify-items:center;gap:8px;pointer-events:none;color:var(--ink)}
 #msg{margin:0;text-align:center;max-width:36ch;text-wrap:balance;background:var(--panel);padding:10px 16px;border-radius:14px}
 #msg:empty{display:none}
@@ -97,7 +103,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--on);outline-off
 @media(prefers-reduced-motion:reduce){#ui{transition:none}}
 </style></head><body>
 <div id="safe"></div>
-<div id="pad"><canvas id="aura" width="72" height="144" hidden></canvas><div id="scene" hidden><canvas id="sky"></canvas><canvas id="skyA"></canvas><canvas id="skyB"></canvas><canvas id="fly"></canvas><svg id="sleigh" viewBox="0 0 250 60" aria-hidden="true"><g fill="#0a1620" stroke="#0a1620" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26c0 14 6 20 18 20h34c8 0 12-5 13-13-9 5-14 2-20-3-7-6-14 1-21-1-8-2-9-9-24-3z"/><path d="M4 53h66c8 0 12-4 11-9M20 46v7M58 46v7" fill="none" stroke-width="2.500"/><path d="M12 25c-4-14 14-20 22-9 3 5 2 9 0 12z"/><path d="M38 30c-1-10 3-15 9-15s10 6 9 16z"/><circle cx="48" cy="11" r="5"/><path d="M43 9c1-7 8-9 13-4l-3 5z"/><path d="M53 21l12 3 164-1" fill="none" stroke-width="1.200"/><g id="deer"><path d="M104 24c6-3 16-3 22 0l6-10 8 1-1 4-5 1-4 12c-6 4-18 4-25 1z"/><path d="M107 31l-7 8-5-1M111 32l-3 13M125 32l8 5 1 7M122 32l1 12M133 13l-3-8M130 8l-4-2M135 13l2-8M137 8l4-2" fill="none" stroke-width="2"/></g><use href="#deer" x="48" y="-2"/><use href="#deer" x="96" y="-4"/></g><circle cx="236" cy="13" r="2.500" fill="#ff4b3e"/></svg></div><div id="c" role="img" aria-label="Kum saati simülasyonu"><canvas id="back"></canvas><canvas id="sand"></canvas><canvas id="front"></canvas><canvas id="lightA"></canvas><canvas id="lightB"></canvas><canvas id="deco"></canvas></div><canvas id="snow" hidden></canvas></div>
+<div id="app"><div id="pad"><canvas id="aura" width="72" height="144" hidden></canvas><div id="scene" hidden><canvas id="sky"></canvas><canvas id="skyA"></canvas><canvas id="skyB"></canvas><canvas id="fly"></canvas><svg id="sleigh" viewBox="0 0 250 60" aria-hidden="true"><g fill="#0a1620" stroke="#0a1620" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26c0 14 6 20 18 20h34c8 0 12-5 13-13-9 5-14 2-20-3-7-6-14 1-21-1-8-2-9-9-24-3z"/><path d="M4 53h66c8 0 12-4 11-9M20 46v7M58 46v7" fill="none" stroke-width="2.500"/><path d="M12 25c-4-14 14-20 22-9 3 5 2 9 0 12z"/><path d="M38 30c-1-10 3-15 9-15s10 6 9 16z"/><circle cx="48" cy="11" r="5"/><path d="M43 9c1-7 8-9 13-4l-3 5z"/><path d="M53 21l12 3 164-1" fill="none" stroke-width="1.200"/><g id="deer"><path d="M104 24c6-3 16-3 22 0l6-10 8 1-1 4-5 1-4 12c-6 4-18 4-25 1z"/><path d="M107 31l-7 8-5-1M111 32l-3 13M125 32l8 5 1 7M122 32l1 12M133 13l-3-8M130 8l-4-2M135 13l2-8M137 8l4-2" fill="none" stroke-width="2"/></g><use href="#deer" x="48" y="-2"/><use href="#deer" x="96" y="-4"/></g><circle cx="236" cy="13" r="2.500" fill="#ff4b3e"/></svg></div><div id="c" role="img" aria-label="Kum saati simülasyonu"><canvas id="back"></canvas><canvas id="sand"></canvas><canvas id="front"></canvas><canvas id="lightA"></canvas><canvas id="lightB"></canvas><canvas id="deco"></canvas></div><canvas id="snow" hidden></canvas></div>
 <div id="ui">
   <p id="msg" role="status"></p>
   <div id="sheet" hidden>
@@ -131,6 +137,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--on);outline-off
       <button class="icon" id="full" aria-label="Tam ekran" title="Tam ekran"><svg class="i" viewBox="0 0 24 24"><path id="fullIcon" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
     </div>
   </div>
+</div>
 </div>
 <script>
 /*SIM*/
@@ -430,6 +437,7 @@ $('picks').addEventListener('input',e=>{
   cancelAnimationFrame(soon);soon=requestAnimationFrame(paint);
 });
 
+let gv=[0,1]; // which way is down, in the phone's own frame
 let big=false, live=false, turn=0, goal=0, vw,vh,dw,dh,dpr,scale,shift=0,down=false;
 const say=t=>{$('msg').textContent=T(t);clearTimeout(mt);if(t)mt=setTimeout(()=>$('msg').textContent='',7000)};
 // Degrees the browser has turned the page relative to the phone's body
@@ -438,36 +446,42 @@ const pageAngle=()=>(screen.orientation?.angle??window.orientation??0);
 const IPHONE=/iPhone|iPod/.test(navigator.userAgent), IOS=IPHONE||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 const PHONE=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
 const installed=()=>navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&!isFull();
-let edge=[0,0], turned0=0; // room taken at the phone's own top (notch) and bottom (home bar)
+let edge=[0,0], upright=null; // room taken at the phone's own top (notch) and bottom (home bar)
+const root=document.documentElement, wideView=matchMedia('(orientation:landscape) and (min-aspect-ratio:13/10)');
+if(PHONE)root.classList.add('phone');
 function measure(){
   const c=getComputedStyle($('safe')), [t,r,b,l]=['Top','Right','Bottom','Left'].map(n=>parseFloat(c['padding'+n])||0);
-  vw=document.documentElement.clientWidth;vh=innerHeight;
+  vw=root.clientWidth;vh=innerHeight;
   // An installed iPhone app reports its height short by the status bar; the screen is the truth
   if(IOS&&t>0&&vh>vw&&navigator.standalone) vh=Math.max(vh,Math.max(screen.width,screen.height));
-  turned0=live||PHONE?(pageAngle()+360)%360:0; // a phone keeps its picture still even when the browser turns the page
-  const side=turned0%180!==0;
-  dw=side?vh:vw;dh=side?vw:vh;
-  edge={0:[t,b],90:[l,r],180:[b,t],270:[r,l]}[turned0]||[t,b];
-  document.documentElement.style.setProperty('--vh',vh+'px');
-  document.documentElement.style.setProperty('--dh',dh+'px');
+  // The picture belongs to the phone: a turned page is turned back
+  let a=PHONE||live?(pageAngle()+360)%360:0;
+  if(PHONE){if(wideView.matches!==(a%180!==0))a=wideView.matches?(gv[0]>0?270:90):0}
+  const side=a%180!==0;
+  if(side&&PHONE&&upright&&installed()){[dw,dh,edge]=upright} // same screen, so nothing needs redrawing
+  else{
+    dw=side?vh:vw;dh=side?vw:vh;
+    edge={0:[t,b],90:[l,r],180:[b,t],270:[r,l]}[a]||[t,b];
+    if(!side&&vh>vw)upright=[dw,dh,edge];
+  }
+  root.classList.toggle('turned',a!==0);
+  if(a)root.style.setProperty('--back',(a===270?90:-a)+'deg');
+  for(const[n,v]of[['--vh',vh],['--dw',dw],['--dh',dh]])root.style.setProperty(n,v+'px');
 }
 const foot=()=>down?edge[0]+2:Math.max(10,edge[1]-12); // space under the buttons
-function place(){ // the controls and the scenery stand upright for the person, however the phone is held
-  for(const n of['ui','scene']){
-    const d=$(n).style;d.width=dw+'px';d.height=dh+'px';d.left=(vw-dw)/2+'px';d.top=(vh-dh)/2+'px';
-    d.transform=`rotate(${(down?180:0)-turned0}deg)`;
-  }
+function place(){ // the controls and the scenery stand upright for the person
+  for(const n of['ui','scene']){const d=$(n).style;d.width=dw+'px';d.height=dh+'px';d.left=d.top='0';d.transform=down?'rotate(180deg)':''}
   $('ui').style.paddingBottom=foot()+'px';
 }
 let seenSize='';
 function refit(){ // iPhone settles its sizes a moment after opening or turning
-  measure();const k=[vw,vh,edge,turned0].join();
+  measure();const k=[dw,dh,edge].join();
   if(k!==seenSize) paint();
 }
 function paint(){ // sizes, glass and wood: redrawn only on resize, theme or neck change
   const noel=!!SPECIALS[skin[0]], BW=2*R+(noel?skin[0]==='noel'?46:56:40), BH=2*H+(noel?84:52);
   dpr=Math.min(big?2.5:3,devicePixelRatio||1);
-  measure();place();seenSize=[vw,vh,edge,turned0].join();
+  measure();place();seenSize=[dw,dh,edge].join();
   const over=$('sheet').hidden?0:$('sheet').offsetHeight+foot()+10, wide=big&&!over;
   let top=(down?edge[1]:edge[0])+8, low=over||foot()+54; // free space between the notch and the buttons
   if(wide) top=low=0;
@@ -581,7 +595,7 @@ if(gl){setup();$('sand').addEventListener('webglcontextlost',e=>e.preventDefault
 const flat=gl?null:$('sand').getContext('2d'); // plain dots where WebGL 2 is missing
 
 function draw(){
-  stage.style.transform=`translate(-50%,-50%) rotate(${-turned0}deg) translateY(${down?shift:-shift}px) rotate(${turn}rad)`;
+  stage.style.transform=`translate(-50%,-50%) translateY(${down?shift:-shift}px) rotate(${turn}rad)`;
   const {x,y,r,st}=sim, w=$('sand').width, h=$('sand').height;
   if(flat){
     flat.clearRect(0,0,w,h);flat.fillStyle=hex(SANDS,skin[2]);
@@ -635,7 +649,7 @@ function scene(){ // redrawn only when the theme or the window changes
   if(key===sceneKey) return;
   sceneKey=key;
   const q=id?Math.min(2,devicePixelRatio||1):0, L=['sky','skyA','skyB'].map(n=>{const c=$(n);c.width=dw*q||1;c.height=dh*q||1;const k=c.getContext('2d');k.scale(q||1,q||1);return k});
-  $('snow').width=id?vw:1;$('snow').height=id?vh:1;
+  $('snow').width=id?dw:1;$('snow').height=id?dh:1;
   const p=id&&id!=='noel'?Math.min(1.5,q):0;$('fly').width=dw*p||1;$('fly').height=dh*p||1;
   if(!id) return;
   seed=7;
@@ -1113,15 +1127,14 @@ function movers(now){
 const flakes=Array.from({length:110},(_,i)=>({x:Math.random(),y:Math.random(),z:.35+Math.random()**3*1.3,p:Math.random()*7}));
 function snowfall(dt,now){
   const id=skin[3];if(!SPECIALS[id]) return;
-  const k=$('snow').getContext('2d'), pa=-turned0*Math.PI/180, G=live?[sim.gx,sim.gy]:[0,1];
-  const gx=G[0]*Math.cos(pa)-G[1]*Math.sin(pa), gy=G[0]*Math.sin(pa)+G[1]*Math.cos(pa);
-  k.clearRect(0,0,vw,vh);
+  const k=$('snow').getContext('2d'), [gx,gy]=gv;
+  k.clearRect(0,0,dw,dh);
   // fall: along gravity (snow, petals) or against it (embers, gold dust); wind: across it
   const M={noel:[34,0,.45],cehennem:[-62,8,.9],col:[5,70,.25],ejderha:[-13,5,.8],vampir:[20,10,1]}[id];
   flakes.forEach((f,i)=>{
     const v=M[0]*f.z*dt, c=M[1]*f.z*dt+Math.sin(now/900+f.p)*M[2]*Math.abs(v);
-    if(!calm){f.x=(f.x+(gx*v+gy*c)/vw+1)%1;f.y=(f.y+(gy*v-gx*c)/vh+1)%1}
-    const X=f.x*vw,Y=f.y*vh,z=f.z*2.1,b=.5+.5*Math.sin(now/(160+f.p*40)+f.p*9);
+    if(!calm){f.x=(f.x+(gx*v+gy*c)/dw+1)%1;f.y=(f.y+(gy*v-gx*c)/dh+1)%1}
+    const X=f.x*dw,Y=f.y*dh,z=f.z*2.1,b=.5+.5*Math.sin(now/(160+f.p*40)+f.p*9);
     if(id==='noel'){k.globalAlpha=Math.min(.9,.35+f.z*.4);disc(k,X,Y,z,'#fff')}
     else if(id==='cehennem'){k.globalAlpha=.35+.6*b;disc(k,X,Y,z*.75,i%3?'#ff7a1a':'#ffd257')}
     else if(id==='col'){k.globalAlpha=.2+f.z*.2;k.strokeStyle='#ffe2ae';k.lineWidth=f.z;k.beginPath();k.moveTo(X,Y);k.lineTo(X-gy*z*4,Y+gx*z*4);k.stroke()}
@@ -1178,12 +1191,14 @@ let seen=false, paused=false;
 function tilt(e){
   if(e.beta==null||e.gamma==null) return;
   if(!seen){
-    seen=live=true;turn=goal=0;$('flip').hidden=true;$('sensor').setAttribute('aria-checked','true');
+    seen=live=true;goal=turn=Math.round(goal/Math.PI)*Math.PI;$('sensor').setAttribute('aria-checked','true');
     paint();awake();
   }
   const b=e.beta*Math.PI/180, c=e.gamma*Math.PI/180;
-  sim.gx+=(Math.cos(b)*Math.sin(c)-sim.gx)*.35;
-  sim.gy+=(Math.sin(b)-sim.gy)*.35;
+  gv[0]+=(Math.cos(b)*Math.sin(c)-gv[0])*.35;
+  gv[1]+=(Math.sin(b)-gv[1])*.35;
+  // Say beforehand which way a turn would go, so the first picture after it is already right
+  if(PHONE&&!wideView.matches&&Math.abs(gv[0])>.25)root.style.setProperty('--back',gv[0]>0?'90deg':'-90deg');
 }
 // Buttons fade when nothing is touched; the time stays if it is switched on
 let qt,mt;
@@ -1231,8 +1246,8 @@ async function sensorOn(silent){ // resolves to true once readings arrive
 }
 function sensorOff(){
   removeEventListener('deviceorientation',tilt);
-  seen=live=false;goal=turn=sim.gy<0?Math.PI:0;down=false;
-  $('flip').hidden=false;$('sensor').setAttribute('aria-checked','false');store.set('sensor',false);paint();
+  seen=live=false;goal=turn=sim.gy<0?Math.PI:0;gv=[0,1];down=false;
+  $('sensor').setAttribute('aria-checked','false');store.set('sensor',false);paint();
 }
 $('sensor').onclick=()=>live?sensorOff():sensorOn();
 $('yesSensor').onclick=async()=>{$('yesSensor').disabled=true;if(await sensorOn())say('Hazır. Telefonu ters çevir.');$('yesSensor').disabled=false;open(null);sim.reset()};
@@ -1269,7 +1284,7 @@ cv.onpointermove=e=>{if(grab===null)return;const a=ang(e);let d=a-grab;d-=2*Math
 cv.onpointerup=cv.onpointercancel=()=>{if(grab===null)return;grab=null;const k=Math.round(goal/Math.PI)*Math.PI;if(Math.abs(goal-k)<.35)goal=k};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(live||big))awake()});
 
-const settle=()=>[0,120,400,1000].forEach(t=>setTimeout(refit,t));
+const settle=()=>{refit();[60,200,500,1000].forEach(t=>setTimeout(refit,t))};
 for(const n of['resize','orientationchange','pageshow','load'])addEventListener(n,settle);
 screen.orientation?.addEventListener?.('change',settle);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)settle()});
@@ -1287,11 +1302,10 @@ left();setInterval(left,250);
 function frame(now){
   const real=Math.max(0,(now-last)/1000);
   acc+=Math.min(.034,real);last=now;
-  if(!live){
-    turn+=(goal-turn)*.11;
-    sim.gx=Math.sin(turn);sim.gy=Math.cos(turn);
-  }
-  const d0=live&&(down?sim.gy<.25:sim.gy<-.4);
+  turn+=(goal-turn)*.11;
+  if(Math.abs(goal-turn)<.0005)turn=goal;
+  sim.gx=gv[0]*Math.cos(turn)+gv[1]*Math.sin(turn);sim.gy=gv[1]*Math.cos(turn)-gv[0]*Math.sin(turn);
+  const d0=live&&(down?gv[1]<.25:gv[1]<-.4);
   if(d0!==down){down=d0;$('sheet').hidden?place():paint()}
   if(SPECIALS[skin[0]]){ // what lies on the cap slips away while the glass is on its side, then lie on whichever end is up
     const g=sim.gy, d=$('deco').style;
