@@ -2,7 +2,7 @@
   "name": "Sandwatch Timer",
   "short_name": "Sandwatch",
   "description": "A physics-based hourglass timer. Flip your phone and the sand really runs back.",
-  "lang": "tr",
+  "lang": "en",
   "id": "./",
   "start_url": "./",
   "scope": "./",
