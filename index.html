@@ -348,7 +348,7 @@ const full=id=>[id,id,id,id];
 const PRESETS=[['Turuncu','tornali','bordo','dogal','turuncu'],['Şarap','tornali','mercan','dogal','sarap'],['Klasik','sutun','ceviz','altin','krem'],['Gece','modern','antrasit','beyaz','siyah'],['Deniz','tornali','beyaz','krem','deniz'],['Pembe','tornali','pirinc','pembe','pembe'],['Orman','sutun','pirinc','krem','orman'],['Sade','yalin','antrasit','mavi','beyaz'],['Lacivert','tornali','pirinc','altin','lacivert'],['Lila','modern','gumus','mor','lila']];
 const old={klasik:2,gece:3,deniz:4,pembe:5};
 let was;try{was=localStorage.getItem('tema')}catch{}
-let skin=store.get('skin')||PRESETS[old[was]??(matchMedia('(prefers-color-scheme:dark)').matches?1:0)].slice(1);
+let skin=store.get('skin')||PRESETS[old[was]??0].slice(1);
 // A colour is a name from the lists or the person's own #rrggbb
 const own=id=>/^#[0-9a-f]{6}$/.test(id), hex=(set,id)=>own(id)?id:SPECIALS[id]?SPECIALS[id][set===SANDS?'hex':'frame']:set[id][1];
 const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), mix=(c,d,t)=>'#'+rgb(c).map((v,i)=>Math.round(v+(rgb(d)[i]-v)*t).toString(16).padStart(2,'0')).join('');
