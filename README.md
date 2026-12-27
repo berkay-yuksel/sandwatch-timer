@@ -9,9 +9,9 @@ A physics-based hourglass timer for your phone. Flip the phone and the sand real
 - Up to 8,000 simulated grains that collide, pile up and pour through the neck
 - Gravity follows the phone's motion sensor; without one, drag the glass or use the flip button
 - 1, 5, 10 or 30 minutes, or any custom time from 1 to 60 minutes
-- Five special designs: Christmas, Inferno, Desert, Dragon and Vampire
+- Five special designs: Christmas, Inferno, Desert, Dream and Vampire, drawn to look the same from both ends
 - Mix and match frame shapes, frame colors, sand and backgrounds, including custom colors and a color-shifting Aura background
-- Optional sound when the time is up
+- Optional sound and automatic flip when the time is up
 - English and Turkish interface
 - Installs like an app and works offline
 
@@ -24,7 +24,7 @@ The motion sensor needs HTTPS, which GitHub Pages provides. iPhone may ask for m
 
 ## Updating
 
-Upload the changed files and bump the version number (`sandwatch-v2`) in `sw.js`.
+Upload the changed files and bump the version number (`sandwatch-v8`) in `sw.js`.
 
 ## Credits
 
