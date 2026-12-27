@@ -2,7 +2,7 @@
 
 A physics-based hourglass timer for your phone. Flip the phone and the sand really runs back.
 
-![Sandwatch Timer icon](icons/icon-192.png)
+![Five special designs: Christmas, Inferno, Desert, Dream and Vampire](screenshots/special-designs.webp)
 
 ## Features
 
@@ -15,6 +15,10 @@ A physics-based hourglass timer for your phone. Flip the phone and the sand real
 - English and Turkish interface
 - Installs like an app and works offline
 
+## Screenshots
+
+![Two simple looks, the skins panel and the settings](screenshots/app.webp)
+
 ## Install on your phone
 
 - **iPhone:** open the address in Safari, then Share > **Add to Home Screen**.
@@ -24,7 +28,7 @@ The motion sensor needs HTTPS, which GitHub Pages provides. iPhone may ask for m
 
 ## Updating
 
-Upload the changed files and bump the version number (`sandwatch-v8`) in `sw.js`.
+Upload the changed files and bump the version number (`sandwatch-v9`) in `sw.js`.
 
 ## Credits
 

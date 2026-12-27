@@ -790,7 +790,9 @@ function noelFrame(b,f,A,B,D,deep,turned){
       else bulb(x,y,1.25,i+(s>0?1:0));
     }
   }
-  // D is turned over with the glass, so its snow always lies on top
+  // The same snow and icicles on both ends, so the glass looks alike either way up
+  for(const end of[0,1]){
+  D.save();if(end)D.rotate(Math.PI);seed=43;
   const snow=(pts,y)=>{D.beginPath();D.moveTo(pts[0][0],y);for(const[x,Y,cx,cy]of pts.slice(1))D.quadraticCurveTo(cx,cy,x,Y);D.closePath();const g=D.createLinearGradient(-R,y-14,R*.8,y+8);g.addColorStop(0,'#fff');g.addColorStop(.6,'#f1f8fc');g.addColorStop(1,'#a9c9db');D.fillStyle=g;D.fill()};
   const t=-H-24.5, X=R+20;
   D.beginPath();D.moveTo(-X,t+2);D.bezierCurveTo(-X-2,t-7,-X*.7,t-8,-X*.5,t-11);D.bezierCurveTo(-X*.2,t-17,X*.15,t-10,X*.4,t-13);D.bezierCurveTo(X*.7,t-15,X+3,t-6,X,t+2);
@@ -799,6 +801,8 @@ function noelFrame(b,f,A,B,D,deep,turned){
   D.fillStyle='#fff';for(let i=0;i<60;i++){D.globalAlpha=rnd();D.beginPath();D.arc((rnd()-.5)*2*X*.9,t-rnd()*8,.35,0,7);D.fill()}D.globalAlpha=1;
   for(let i=0;i<9;i++){const x=(i-4)*17+rnd()*6,l=5+rnd()*9;g=D.createLinearGradient(0,t+20,0,t+22+l);g.addColorStop(0,'#eaf7ffd0');g.addColorStop(1,'#ffffff50');D.fillStyle=g;D.beginPath();D.moveTo(x-1.5,t+18.2);D.lineTo(x+1.5,t+18.2);D.lineTo(x,t+20+l);D.fill()}
   for(const s of[-1,1])snow([[s*(R+20)],[s*(R-6),H+7.5,s*(R+14),H-4]],H+7.5);
+  D.restore();
+  }
 }
 // ---------- tools shared by the special themes
 const lin=(k,x0,y0,x1,y1,st)=>{const g=k.createLinearGradient(x0,y0,x1,y1);st.forEach(([p,c])=>g.addColorStop(p,c));return g};
@@ -1415,7 +1419,7 @@ function frame(now){
   if(d0!==down){down=d0;$('sheet').hidden?place():paint()}
   if(SPECIALS[skin[0]]){ // what lies on the cap slips away while the glass is on its side, then lie on whichever end is up
     const g=sim.gy, d=$('deco').style;
-    if(Math.abs(g)<.55&&Math.abs(sim.gx)>.3)d.opacity=0;else{d.opacity=1;d.transform=g<0?'rotate(180deg)':''}
+    if(skin[0]==='noel'){d.opacity=1;d.transform=''}else if(Math.abs(g)<.55&&Math.abs(sim.gx)>.3)d.opacity=0;else{d.opacity=1;d.transform=g<0?'rotate(180deg)':''}
   }
   snowfall(Math.min(.05,real),now);movers(now);aura(now);
   if(paused)acc=0;else sim.clock(real); // uses the full gap, so a paused screen catches up

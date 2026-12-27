@@ -1,5 +1,5 @@
 // Offline support. Bump the version number whenever you change any file.
-const CACHE = 'sandwatch-v8';
+const CACHE = 'sandwatch-v9';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './fonts/gabarito-latin.woff2', './fonts/gabarito-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
